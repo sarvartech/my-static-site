@@ -6,15 +6,11 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
 
-      - name: Deploy via rsync+ssh
-        uses: easingthemes/ssh-deploy@main
-        with:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_KEY }}
-          REMOTE_HOST: ${{ secrets.SSH_HOST }}
-          REMOTE_USER: ${{ secrets.SSH_USER }}
-          SOURCE: "./"
-          TARGET: "/var/www/my-site/"
+      - name: Copy files to nginx folder
+        run: |
+          sudo mkdir -p /var/www/my-site
+          sudo cp -r ./* /var/www/my-site/
